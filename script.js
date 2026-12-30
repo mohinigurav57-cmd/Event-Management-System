@@ -110,6 +110,31 @@ function onAdd(ele) {
 }
 
 
+// Remove Function
+function onRemove(ele){
+    let getConfirm = confirm('are you sure');
+
+    if(getConfirm){
+        let Remove_id = ele.getAttribute('data-id');
+        console.log(Remove_id);
+
+      let removeIndex = eventArr.findIndex(t=>{
+        return ele.eventId == Remove_id;
+    });
+
+    eventArr.splice(removeIndex,1);
+    localStorage.setItem('eventArr',JSON.stringify(eventArr))
+    createTable(eventArr);
+    eventForm.reset();
+    Swal.fire({
+        title: `Event Information remove successfully!!!`,
+        icon: 'success',
+        timer: 3000
+    })
+  }
+}
+
+
 // Submit Event
 
 eventForm.addEventListener('submit', onAdd)
