@@ -119,7 +119,7 @@ function onRemove(ele){
         console.log(Remove_id);
 
       let removeIndex = eventArr.findIndex(t=>{
-        return ele.eventId == Remove_id;
+        return t.eventId == Remove_id;
     });
 
     eventArr.splice(removeIndex,1);
