@@ -10,6 +10,36 @@ const eventPriceControl = document.getElementById('eventPrice')
 const eventCategoryControl = document.getElementById('eventCategory')
 
 
+// READ FUNCTION
+
+function createTable(arr) {
+
+    let result = '';
+
+    arr.forEach((ele, i) => {
+
+        result += `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${ele.eventName}</td>
+                <td>${ele.organizerName}</td>
+                <td>${ele.eventDate}</td>
+                <td>${ele.eventLocation}</td>
+                <td>${ele.eventPrice}</td>
+                <td>${ele.eventCategory}</td>
+            </tr>
+        `;
+
+    });
+
+    document.getElementById('eventContainer').innerHTML = result;
+
+}
+
+// Initial Read Call
+
+createTable(eventArr);
+
 // Array
 
 let eventArr = [
