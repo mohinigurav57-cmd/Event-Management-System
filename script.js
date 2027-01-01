@@ -11,7 +11,6 @@ const eventCategoryControl = document.getElementById('eventCategory')
 
 
 // READ FUNCTION
-
 function createTable(arr) {
 
     let result = '';
@@ -19,22 +18,46 @@ function createTable(arr) {
     arr.forEach((ele, i) => {
 
         result += `
-            <tr>
+            <tr id="${ele.eventId}">
+
                 <td>${i + 1}</td>
+
                 <td>${ele.eventName}</td>
+
                 <td>${ele.organizerName}</td>
+
                 <td>${ele.eventDate}</td>
+
                 <td>${ele.eventLocation}</td>
-                <td>${ele.eventPrice}</td>
+
+                <td>₹${ele.eventPrice}</td>
+
                 <td>${ele.eventCategory}</td>
+
+                <td>
+                    <button class="btn btn-sm btn-outline-success"
+                    data-id="${ele.eventId}" onclick="onEdit(this)">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                    </button>
+                </td>
+
+                <td>
+                    <button class="btn btn-sm btn-outline-danger"
+                    data-id="${ele.eventId}" onclick="onRemove(this)">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </td>
+
             </tr>
         `;
 
     });
 
-    document.getElementById('eventContainer').innerHTML = result;
+    eventContainer.innerHTML = result;
 
 }
+
+
 
 // Initial Read Call
 
